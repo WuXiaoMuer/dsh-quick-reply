@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-quick-reply
+      name: '@local/dsh-quick-reply'

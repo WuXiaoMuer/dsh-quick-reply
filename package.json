@@ -1,0 +1,53 @@
+{
+  "name": "@wuxiaomuer/dsh-quick-reply",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "Quick reply chips docked above the conversation composer.",
+  "author": "WuXiaoMuer <wu20969@qq.com>",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/WuXiaoMuer/dsh-quick-reply#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WuXiaoMuer/dsh-quick-reply.git"
+  },
+  "bugs": {
+    "url": "https://github.com/WuXiaoMuer/dsh-quick-reply/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "quick-reply",
+    "composer",
+    "cordis"
+  ],
+  "icon": "assets/icon-180.png",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "assets/icon-180.png",
+    "screenshots.json"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

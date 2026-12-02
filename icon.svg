@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Quick reply bar">
+  <rect x="4" y="10" width="56" height="36" rx="12" fill="#247bbf"/>
+  <path d="M20 46 L20 58 L32 46 Z" fill="#247bbf"/>
+  <path d="M35 16 L22 34 h8 l-3 14 l13 -19 h-8 z" fill="#ffd54a"/>
+  <circle cx="14" cy="26" r="3" fill="#ffffff" opacity="0.85"/>
+</svg>
