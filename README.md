@@ -1,25 +1,55 @@
+<div align="center">
+
+<img src="assets/icon-180.png" width="96" height="96" alt="dsh-quick-reply icon">
+
 # dsh-quick-reply
 
-Quick reply chips above the composer in the DeepSeek Harness Web UI. Click a chip to insert its text at the caret; edit the set in place and it is kept in `localStorage`.
+**One-click quick replies above the composer for DeepSeek Harness.**
 
-[中文说明](README.zh.md)
+Click a chip and its text lands at your caret. No popup, no mode switch.
+
+[![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-plugin-4f7cff)](https://github.com/deepseek-ai/deepseek-harness)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](LICENSE)
+[![Cordis](https://img.shields.io/badge/Cordis-4.x-8b5cf6)](https://github.com/deepseek-ai/cordis)
+[![no dependencies](https://img.shields.io/badge/runtime%20deps-0-brightgreen)](package.json)
+
+[English](README.md) | [中文说明](README.zh.md)
+
+</div>
+
+![Quick reply chips above the composer](assets/screenshot-1.png)
+
+*Six chips, wrapped onto a second row, with the `+` after the last one. Only the composer area is shown.*
+
+---
 
 ## What it does
 
-A row of chips appears directly above the message composer. Clicking a chip inserts its text into the current draft at the caret, prefixed with a space when the draft does not already end in whitespace. Each chip carries a `×` that removes that entry. A dashed `+` at the end of the row opens an inline editor.
+A row of chips appears directly above the message composer. Clicking a chip inserts its text into the current draft at the caret — prefixed with a space when the draft does not already end in whitespace, so consecutive picks read as separate sentences.
 
-The editor row holds a text input plus four controls:
+Each chip carries a `×` that removes that entry. A dashed `+` at the end of the row opens an inline editor.
 
 | Control | Effect |
 |---|---|
-| Use current draft | Copies whatever is in the composer into the input |
-| Save | Appends the input as a new chip, then clears the input |
-| Reset to defaults | Replaces the whole set with the five built-in entries |
-| Done | Closes the editor |
+| **Use current draft** | Copies whatever is in the composer into the input |
+| **Save** | Appends the input as a new chip, then clears the input |
+| **Reset to defaults** | Replaces the whole set with the five built-in entries |
+| **Done** | Closes the editor |
 
-`Enter` saves and clears for the next entry; `Escape` closes the editor. The set is persisted under `dsh.quick-reply.items` in `localStorage`, so it survives a reload and is per browser profile, not per session.
+`Enter` saves and clears for the next entry; `Escape` closes the editor.
 
-Default entries are Chinese: 继续, 展开说明一下, 把上面的内容总结成要点, 检查一下刚才的改动有没有问题, 给这部分补上测试.
+![The inline editor](assets/screenshot-2.png)
+
+*The editor row: text input, Use current draft, Save, Reset to defaults, Done.*
+
+Chips wrap onto a second row instead of scrolling out of view, so a long set stays reachable, and the `+` always sits right after the last chip.
+
+| | |
+|---|---|
+| **Storage** | `localStorage`, key `dsh.quick-reply.items` — survives reload, per browser profile, not per session |
+| **Default entries** | 继续 · 展开说明一下 · 把上面的内容总结成要点 · 检查一下刚才的改动有没有问题 · 给这部分补上测试 |
+| **Theme** | Follows the host; light and dark both inherit |
+| **Languages** | zh + en, all text through `ctx.locale` |
 
 ## Install
 
@@ -27,13 +57,19 @@ Default entries are Chinese: 继续, 展开说明一下, 把上面的内容总�
 dsh plugin add @wuxiaomuer/dsh-quick-reply
 ```
 
-Or point the plugin manager at this repository directly.
+Or point the Harness plugin manager at this repository directly.
 
 ## How it works
 
-The plugin registers one entry in the `conversation.input.dock` slot (id `quick-reply`, order `5`), which `@deepseek-ai/dsh-client-ui-conversation` renders above the composer card. Insertion goes through the composer's own `inputActions.captureInsertion()` / `insertText(span, text)` pair, so the write lands in the lexical editor the host owns rather than being pasted into the DOM; `setDraft` is the fallback when that pair is unavailable. Nothing is written outside the plugin's own component.
+The plugin registers one entry in the `conversation.input.dock` slot (id `quick-reply`, order `5`), which `@deepseek-ai/dsh-client-ui-conversation` renders above the composer card.
 
-Styling uses only `--dsw-alias-*` theme tokens, so it follows the host's light and dark themes. All visible text goes through `ctx.locale` with `zh` and `en` dictionaries. No Host-side behaviour, no network calls, no credentials.
+Insertion goes through the composer's own `inputActions.captureInsertion()` / `insertText(span, text)` pair, so the write lands in the lexical editor the host owns rather than being pasted into the DOM. That is what keeps the caret, undo history and inline `@`/`/` tokens coherent — a `contenteditable` write would not. `inputActions.setDraft()` is the fallback for hosts where that pair is unavailable.
+
+A 400 ms guard drops a repeated click on the same chip, because the composer re-renders between the click and the commit and would otherwise insert twice.
+
+Styling uses only `--dsw-alias-*` theme tokens. Nothing is written outside the plugin's own component, and nothing is appended to `document.body`.
+
+No Host-side behaviour, no network calls, no credentials, no telemetry.
 
 ## Layout
 
@@ -41,10 +77,20 @@ Styling uses only `--dsw-alias-*` theme tokens, so it follows the host's light a
 index.js            Host half: export function apply() {}
 client.js           Browser half: slot registration, chips, insertion, storage
 cordis.patch.yml    Bundle patch inserting the plugin row
-locale/{zh,en}.json Plugin-manager title and description
+locale/zh.json      Plugin-manager title and description (Chinese)
+locale/en.json      Plugin-manager title and description (English)
 icon.svg            Plugin icon used by the Harness plugin page
-assets/             Raster tile and screenshot for storefronts
+assets/             Raster tile and screenshots for storefronts
+screenshots.json    Screenshot manifest read by dsh-market
 ```
+
+## Compatibility
+
+| | |
+|---|---|
+| Harness | Web UI, `@deepseek-ai/dsh-client-ui-conversation` present |
+| Runtime deps | none |
+| Host half | empty — the whole plugin is browser-side |
 
 ## License
 
