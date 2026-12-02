@@ -1,5 +1,7 @@
 <div align="center">
 
+**简体中文** | [English](README.md)
+
 <img src="assets/icon-180.png" width="96" height="96" alt="dsh-quick-reply 图标">
 
 # dsh-quick-reply
@@ -12,8 +14,6 @@
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](LICENSE)
 [![Cordis](https://img.shields.io/badge/Cordis-4.x-8b5cf6)](https://github.com/deepseek-ai/cordis)
 [![零依赖](https://img.shields.io/badge/runtime%20deps-0-brightgreen)](package.json)
-
-[English](README.md) | [中文说明](README.zh.md)
 
 </div>
 
