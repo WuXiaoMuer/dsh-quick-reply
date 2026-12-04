@@ -23,6 +23,17 @@
     "cordis"
   ],
   "icon": "assets/icon-180.png",
+  "engines": {
+    "dsh": ">=0.1.0-rc.6 <0.3.0-0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-client-ui-conversation": ">=0.1.0-rc.6 <0.3.0-0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-client-ui-conversation": {
+      "optional": true
+    }
+  },
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
