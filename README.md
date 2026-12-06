@@ -10,6 +10,16 @@
 
 Click a chip and its text lands at your caret. No popup, no mode switch.
 
+## Why this one
+
+There are a few quick-reply plugins for the Harness. This one makes a different trade:
+
+- **Always visible, no second step.** The chips are a permanent row above the composer. Other plugins put a button in the toolbar that opens a panel you then pick from — two clicks and a popup. Here the phrases are already on screen, and one click is the whole interaction.
+- **It inserts, it does not send.** A chip drops its text in at the caret and leaves it there. You can pick three chips and send one combined message, or pick one and edit it before submitting. A "send this phrase" button cannot do either, because sending is immediate.
+- **It respects what you already typed.** Insertion goes into the draft the host owns, so your cursor position, undo history and inline `@` / `/` tokens survive.
+
+If you want a one-click *send* button, a plugin built around that is a better fit. If you want a palette of phrases you compose with, this is the one.
+
 [![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-plugin-4f7cff)](https://github.com/deepseek-ai/deepseek-harness)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](LICENSE)
 [![Cordis](https://img.shields.io/badge/Cordis-4.x-8b5cf6)](https://github.com/deepseek-ai/cordis)

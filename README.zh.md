@@ -10,6 +10,16 @@
 
 点一下 chip，文字就落进你正在写的那句话里，不用切弹窗、不用换模式。
 
+## 凭什么选这个
+
+Harness 的快捷回复插件不止一个。这个做了一个不同的取舍：
+
+- **常驻可见，没有第二步。** chip 就是输入框上方固定的一行。别的插件是工具栏一个按钮，点开面板再选一条——两次点击加一次弹窗。这里短语本来就在屏幕上，点一下就是全部操作。
+- **只插入，不发送。** chip 把文字放进光标处就停手。你可以连着点三条拼成一句话，也可以点一条改完再发。“一键发送某条短语”的按钮做不到这两件事，因为发送是即时的。
+- **不打断你已经在写的。** 插入走宿主持有的草稿，所以光标位置、撤销历史和行内 `@`／`/` token 都还在。
+
+如果你想要的是“点一下直接发出去”，那按那个思路做的插件更合适；如果你想要的是一排可以自由拼装的短语，就用这个。
+
 [![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-plugin-4f7cff)](https://github.com/deepseek-ai/deepseek-harness)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](LICENSE)
 [![Cordis](https://img.shields.io/badge/Cordis-4.x-8b5cf6)](https://github.com/deepseek-ai/cordis)
