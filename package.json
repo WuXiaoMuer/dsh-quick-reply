@@ -50,7 +50,8 @@
     "screenshots.json",
     "README.md",
     "README.zh.md",
-    "LICENSE"
+    "LICENSE",
+    "MAINTENANCE.md"
   ],
   "dsh": {
     "bundle": {
