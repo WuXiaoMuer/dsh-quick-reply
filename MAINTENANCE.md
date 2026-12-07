@@ -10,7 +10,7 @@
 
 | 检查项 | 状态 |
 |---|---|
-| 包名 `@wuxiaomuer/dsh-quick-reply` | ✅ 官方源 404，未占用 |
+| 包名 `@wuxiaomu/dsh-quick-reply` | ✅ 官方源 404，未占用 |
 | 版本 `1.0.0` | ✅ |
 | `private` 未阻止发布 | ✅ |
 | `repository` 指回本仓库 | ✅ |
@@ -32,14 +32,14 @@ npm login --registry https://registry.npmjs.org
 npm publish --registry https://registry.npmjs.org --access public
 
 # 3. 按 awesome 贡献指南验证产物，而不是看 publish 的成功提示
-curl -s https://registry.npmjs.org/@wuxiaomuer/dsh-quick-reply | \
+curl -s https://registry.npmjs.org/@wuxiaomu/dsh-quick-reply | \
   node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const j=JSON.parse(s);console.log('latest:',j['dist-tags'].latest);console.log('tarball:',j.versions[j['dist-tags'].latest].dist.tarball)})"
 
 # 4. 确认 tarball 真能下载
 curl -s -o /dev/null -w "%{http_code}\n" <上一步的 tarball 地址>
 
 # 5. 在干净 profile 里实测安装
-dsh plugin --profile nptest add @wuxiaomuer/dsh-quick-reply
+dsh plugin --profile nptest add @wuxiaomu/dsh-quick-reply
 ```
 
 **为什么第 3-4 步不可省**：awesome 贡献指南专门警告过，新包名 `npm publish` 返回成功那一刻往往还装不上——有时只留下 `0.0.0-stage` 占位包，有时版本登记了但 tarball 几分钟内返回 404。判断标准是产物，不是提示。
@@ -47,7 +47,7 @@ dsh plugin --profile nptest add @wuxiaomuer/dsh-quick-reply
 **镜像提醒**：`registry.npmmirror.com` 可能长期把占位包当作 `latest`。发布后如果国内用户装失败，让它重新抓取：
 
 ```sh
-curl -X PUT https://registry.npmmirror.com/@wuxiaomuer/dsh-quick-reply/sync
+curl -X PUT https://registry.npmmirror.com/@wuxiaomu/dsh-quick-reply/sync
 ```
 
 ---
@@ -89,7 +89,7 @@ curl -X PUT https://registry.npmmirror.com/@wuxiaomuer/dsh-quick-reply/sync
 | dsh-quick-reply | askyfun | 741 | dock 按钮 + 一键发送 |
 | dsh-quick-reply-bar | suyunxing | 620 | 胶囊按钮 + 面板 |
 | dsh-fast-reply | danielcy | 603 | 工具栏按钮 + 面板 |
-| **@wuxiaomuer/dsh-quick-reply** | WuXiaoMuer | 未发布 | 常驻 chip 行 + 插入 |
+| **@wuxiaomu/dsh-quick-reply** | WuXiaoMuer | 未发布 | 常驻 chip 行 + 插入 |
 
 **差异定位**：他们都是「按钮 → 面板 → 选一条 → 发送」，本插件是「常驻可见 → 点一下 → 插入光标处」。关键区别是**插入而非发送**，用户可以连续拼几条、也可以改完再发。
 
@@ -98,7 +98,7 @@ curl -X PUT https://registry.npmmirror.com/@wuxiaomuer/dsh-quick-reply/sync
 一度以为市场卡片显示 `↓541` 是我们的下载量。核对后确认：
 
 - `data/downloads.json` 中无 `WuXiaoMuer` 记录
-- `registry.npmjs.org/@wuxiaomuer/dsh-quick-reply` 为 404
+- `registry.npmjs.org/@wuxiaomu/dsh-quick-reply` 为 404
 - `741` 属于 askyfun 的无 scope 包 `dsh-quick-reply`
 
 截图里那个数字属于相邻的 `dsh-fast-reply` 卡片。**本插件目前下载量为零，因为尚未发布。**

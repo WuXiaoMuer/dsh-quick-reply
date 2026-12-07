@@ -64,7 +64,7 @@ chip 排满会换到第二行而不是横向滚出去，条目多了也够得着
 ## 安装
 
 ```sh
-dsh plugin add @wuxiaomuer/dsh-quick-reply
+dsh plugin add @wuxiaomu/dsh-quick-reply
 ```
 
 也可以在 Harness 的插件管理里直接指向本仓库安装。

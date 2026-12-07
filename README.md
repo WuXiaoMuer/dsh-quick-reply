@@ -64,7 +64,7 @@ Chips wrap onto a second row instead of scrolling out of view, so a long set sta
 ## Install
 
 ```sh
-dsh plugin add @wuxiaomuer/dsh-quick-reply
+dsh plugin add @wuxiaomu/dsh-quick-reply
 ```
 
 Or point the Harness plugin manager at this repository directly.
